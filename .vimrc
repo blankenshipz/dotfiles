@@ -106,7 +106,7 @@ autocmd FileType gitcommit setlocal spell
 set complete+=kspell
 
 " Setup vimwiki
-let g:vimwiki_list = [{'path': '~/vimwiki/', 'syntax': 'markdown', 'ext': '.md'}]
+let g:vimwiki_list = [{'path': '~/Dropbox/vimwiki/', 'syntax': 'markdown', 'ext': '.md'}]
 
 " Special templates for meetings
 if has("autocmd")

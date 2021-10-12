@@ -52,7 +52,8 @@ alias gpfwl='git push --force-with-lease'
 alias gpf='gpfwl'
 alias dgb='docker run --rm -it -v ~/.ssh:/root/.ssh -v $PWD:/go/src/app -w /go/src/app golang:latest /bin/bash -c "go build"'
 alias docker-go-build='dgb'
-
+alias fixup="git add . && git commit --fixup HEAD  && git rebase -i main"
+alias pr="gh pr create"
 # Set vim as the editor
 export EDITOR=vim
 export VISUAL=vim
@@ -61,8 +62,25 @@ export VISUAL=vim
 export GOPATH=$HOME/Code/go
 export PATH=$PATH:$GOPATH/bin
 
+# istio
+export PATH=$PATH:$HOME/.istioctl/bin
+
+# linkerd
+export PATH=$PATH:/Users/zach/.linkerd2/bin
+
+# pulumi
+export PATH=$PATH:/Users/zach/.pulumi/bin
+
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '/Users/zach/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/zach/google-cloud-sdk/path.zsh.inc'; fi
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/zach/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/zach/google-cloud-sdk/completion.zsh.inc'; fi
+eval "$(pyenv init -)"
+source "$HOME/.poetry/env"
+
+# add Pulumi to the PATH
+export PATH=$PATH:$HOME/.pulumi/bin
+
+export NVM_DIR=~/.nvm
+source $(brew --prefix nvm)/nvm.sh

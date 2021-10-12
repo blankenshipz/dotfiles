@@ -15,8 +15,10 @@ Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-rhubarb'
 Plug 'tpope/vim-surround'
+Plug 'tpope/vim-abolish'
 Plug 'vimwiki/vimwiki'
 Plug 'neoclide/coc.nvim', {'tag': '*', 'branch': 'release'}
+Plug 'elixir-editors/vim-elixir'
 call plug#end()
 
 " Show Syntax Highlighting
@@ -114,3 +116,6 @@ if has("autocmd")
     autocmd BufNewFile **/reviews/*.md 0r ~/.vim/templates/review.md
   augroup END
 endif
+
+" Exit commmits properly from nvr
+autocmd FileType gitcommit,gitrebase,gitconfig set bufhidden=delete

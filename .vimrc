@@ -3,7 +3,7 @@ call plug#begin('~/.vim/plugged')
 Plug 'arcticicestudio/nord-vim'
 Plug 'bazelbuild/vim-ft-bzl'
 Plug 'elmcast/elm-vim'
-Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries' }
+" Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries' } " Jury Service 
 Plug 'hashicorp/sentinel.vim'
 Plug 'hashivim/vim-terraform'
 Plug 'kien/ctrlp.vim'
@@ -17,8 +17,23 @@ Plug 'tpope/vim-rhubarb'
 Plug 'tpope/vim-surround'
 Plug 'tpope/vim-abolish'
 Plug 'vimwiki/vimwiki'
-Plug 'neoclide/coc.nvim', {'tag': '*', 'branch': 'release'}
+" Plug 'neoclide/coc.nvim', {'tag': '*', 'branch': 'release'}
 Plug 'elixir-editors/vim-elixir'
+Plug 'puremourning/vimspector'
+
+Plug 'williamboman/mason.nvim'
+Plug 'williamboman/mason-lspconfig.nvim'
+Plug 'neovim/nvim-lspconfig'    " Collection of configurations for built-in LSP client
+
+Plug 'hrsh7th/nvim-cmp'         " Autocompletion plugin
+Plug 'hrsh7th/cmp-nvim-lsp'     " LSP source for nvim-cmp
+
+Plug 'hrsh7th/cmp-vsnip'
+Plug 'hrsh7th/vim-vsnip'
+
+Plug 'hrsh7th/cmp-buffer'
+Plug 'hrsh7th/cmp-path'
+Plug 'hrsh7th/cmp-cmdline'
 call plug#end()
 
 " Show Syntax Highlighting
@@ -119,3 +134,14 @@ endif
 
 " Exit commmits properly from nvr
 autocmd FileType gitcommit,gitrebase,gitconfig set bufhidden=delete
+
+" Ignore certain directories in ctrlp search
+let g:ctrlp_custom_ignore = 'node_modules'
+
+" Configure viminspector
+let g:vimspector_enable_mappings = 'HUMAN'
+let g:python2_host_prog = '/usr/bin/python'
+let g:python3_host_prog = '/opt/homebrew/bin/python3'
+
+" Something to do with language server stuff
+set completeopt=menu,menuone,noselect

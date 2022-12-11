@@ -45,6 +45,7 @@ brew 'kubectx'
 brew 'datawire/blackbird/telepresence'
 brew 'helm@2'
 brew 'gh'
+brew 'tmux'
 
 # Casks
 cask 'atom'
@@ -58,7 +59,11 @@ cask 'kindle'
 cask 'postman'
 cask 'slack'
 cask 'spotify'
+<<<<<<< HEAD
 cask 'osxfuse'
 cask 'pritunl'
 cask 'datagrip'
 cask 'notion'
+=======
+cask 'karabiner-elements'
+>>>>>>> 038e511 (Update settings)

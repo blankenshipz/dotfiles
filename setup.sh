@@ -1,52 +1,44 @@
-## Clone thyself
-if [ ! -d "$HOME/.dotfiles" ]; then
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$HOME"
+DOTFILES="$HOME/.dotfiles"
+dot() { git --git-dir="$DOTFILES" --work-tree="$HOME" "$@"; }
+
+## Clone thyself (bare repo, work tree is $HOME)
+if [ ! -d "$DOTFILES" ]; then
   echo "Cloning the dotfiles repo to this machine..."
+  git clone --bare https://github.com/blankenshipz/dotfiles.git "$DOTFILES"
 
-  git clone --bare https://github.com/blankenshipz/dotfiles.git $HOME/.dotfiles
+  # Move any files that would be overwritten into a backup folder
+  BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+  dot ls-tree -r --name-only HEAD | while read -r f; do
+    if [ -e "$HOME/$f" ]; then
+      mkdir -p "$BACKUP/$(dirname "$f")"
+      mv "$HOME/$f" "$BACKUP/$f"
+      echo "Backed up ~/$f to $BACKUP/$f"
+    fi
+  done
 
-  # Checkout (dot)files into $HOME
-  git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME checkout
-
-  # Cleanup the status for this repo
-  git \
-    --git-dir=$HOME/.dotfiles/ \
-    --work-tree=$HOME config \
-    --local status.showUntrackedFiles no
+  dot checkout
+  dot config --local status.showUntrackedFiles no
 fi
 
-## Install Apps
-
-# Install whalebrew
-curl -L "https://github.com/bfirsh/whalebrew/releases/download/0.1.0/whalebrew-$(uname -s)-$(uname -m)" -o /usr/local/bin/whalebrew; chmod +x /usr/local/bin/whalebrew
-
-# Install homebrew
-if ! hash brew 2>/dev/null; then
-  /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-else
-  echo "Homebrew already installed!"
+## Homebrew
+if ! command -v brew >/dev/null 2>&1; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
-
-# Install brew-bundle
-brew tap Homebrew/bundle
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 echo "Installing from Brewfile"
+brew bundle --file="$HOME/Brewfile"
 
-# Install all the things! (see the Brewfile)
-brew bundle
+## Prezto (zsh framework, provides the "pure" prompt)
+if [ ! -d "$HOME/.zprezto" ]; then
+  git clone --recursive https://github.com/sorin-ionescu/prezto.git "$HOME/.zprezto"
+fi
 
-## VIM
+## Neovim plugins (LazyVim installs everything on first launch)
+nvim --headless "+Lazy! sync" +qa
 
-echo "Setting up Vim"
-
-# make sure the backup folder exists
-mkdir -p $HOME/.vim/backup
-
-# make sure the undo folder exists
-mkdir -p $HOME/.vim/undo
-
-# Install Plug.vim
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-
-echo "Please install prezto https://github.com/sorin-ionescu/prezto"
-
+echo "Done. Open Ghostty and run nvim."

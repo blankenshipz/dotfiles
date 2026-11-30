@@ -1,0 +1,36 @@
+# Ported from the iTerm2 "Default" profile
+
+font-family = Menlo
+font-size = 14
+
+window-width = 80
+window-height = 25
+window-inherit-working-directory = true
+
+cursor-style-blink = false
+macos-option-as-alt = false
+
+# Hybrid color scheme
+background = #161719
+foreground = #b8bcba
+cursor-color = #b8bcba
+cursor-text = #1e1f22
+selection-background = #b8bcba
+selection-foreground = #161719
+
+palette = 0=#1e1f22
+palette = 1=#922f33
+palette = 2=#7a8431
+palette = 3=#d4804d
+palette = 4=#4d6d8b
+palette = 5=#71527c
+palette = 6=#4d7b74
+palette = 7=#5d656d
+palette = 8=#2a2d32
+palette = 9=#bf5053
+palette = 10=#a6b255
+palette = 11=#ebbb61
+palette = 12=#6f90b0
+palette = 13=#a27fad
+palette = 14=#79b2a8
+palette = 15=#b9bcba
